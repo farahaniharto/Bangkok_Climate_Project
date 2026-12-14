@@ -1,0 +1,19 @@
+
+# RStudio files
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+
+# R temporary files
+*.Rhistory
+*.RData
+*.Ruserdata
+
+# renv package library
+renv/library/
+renv/staging/
+
+# Operating system files
+.DS_Store
+Thumbs.db

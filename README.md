@@ -20,16 +20,30 @@ The project uses historical climate indicators to investigate temperature, rainf
 
 ### 3. Dataset Description
 
+This project uses climate-related variables derived from the NASA Global Land Data Assimilation System (GLDAS-2.0), specifically the GLDAS Catchment Land Surface Model L4 Daily 0.25° × 0.25° Version 2.0 (GLDAS_CLSM025_D).
+
+The GLDAS product provides daily simulated land surface parameters generated using the Catchment Land Surface Model 3.6. The GLDAS-2.0 simulations are driven by the Princeton meteorological forcing dataset.
+
 | Item | Description |
 |---|---|
-| Location | Bangkok, Thailand |
-| Period | 1960–2014 |
-| Frequency | Daily |
+| Data provider | NASA Goddard Earth Sciences Data and Information Services Center (GES DISC) |
+| Dataset | GLDAS_CLSM025_D |
+| Product version | 2.0 |
+| Model | Catchment Land Surface Model 3.6 |
+| Spatial resolution | 0.25° × 0.25° |
+| Temporal frequency | Daily |
+| Original product coverage | 1948–2014 |
+| Study period | 1960–2014 |
+| Study location | Bangkok, Thailand |
 | Number of observations | 20,088 |
-| Number of variables | 5 columns, including Date |
-| Climate indicators | Temperature, rainfall, wind speed, specific humidity |
+| Climate variables | Temperature, rainfall, wind speed, and specific humidity |
+| Dataset DOI | 10.5067/LYHA9088MFWQ |
 
-**Data source:** TO BE CONFIRMED – insert the original approved data portal and dataset URL.
+**Data access:** [NASA GES DISC – GLDAS_CLSM025_D Version 2.0](https://disc.gsfc.nasa.gov/datacollection/GLDAS_CLSM025_D_2.0.html)
+
+**Citation:** NASA Goddard Earth Sciences Data and Information Services Center (GES DISC). GLDAS Catchment Land Surface Model L4 Daily 0.25° × 0.25° Version 2.0 (GLDAS_CLSM025_D). DOI: https://doi.org/10.5067/LYHA9088MFWQ.
+
+*Note: The project dataset represents an extracted and processed subset of the original GLDAS product. The original product covers 1948–2014, whereas this study uses observations from 1960–2014.*
 
 ### 4. Seasonal Classification
 

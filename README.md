@@ -2,7 +2,7 @@
 
 An interactive Shiny dashboard for exploring daily climate indicators in Bangkok, Thailand, and investigating their distributional characteristics using Maximum Likelihood Estimation (MLE).
 
-**Course:** STS3409 – Computational Statistics  
+**Course:** STS3409: Computational Statistics  
 **Assignment:** Group Assignment 1 (SCL)  
 **Institution:** Universiti Putra Malaysia (UPM)
 
@@ -138,10 +138,9 @@ Replace the placeholders below with the final member names and confirm that the 
 
 | Member | Name | Main Contributions |
 |---|---|---|
-| Member 1 | [Name] | Project coordination; climate data acquisition and preprocessing; seasonal subsets and annual maxima; exploratory data analysis; dataset documentation; initial Shiny application architecture and Overview tab. |
-| Member 2 | [Name] | MLE engine development; likelihood and score calculations; parameter estimation and statistical inference. |
-| Member 3 | [Name] | Likelihood surface visualisations; contour and 3D surface implementation; distribution diagnostics. |
-| Member 4 | [Name / N/A] | [Add actual assigned tasks and contributions, or remove this row if the group has three members.] |
+| Member 1 | [Farahani binti Harto] | Project coordination; climate data acquisition and preprocessing; seasonal subsets and annual maxima; exploratory data analysis; dataset documentation; initial Shiny application architecture and Overview tab. |
+| Member 2 | [Cheah Hui Yin] | MLE engine development; likelihood and score calculations; parameter estimation and statistical inference. |
+| Member 3 | [Fam Yvonne] | Likelihood surface visualisations; contour and 3D surface implementation; distribution diagnostics. |
 
 ## Project Deliverables
 

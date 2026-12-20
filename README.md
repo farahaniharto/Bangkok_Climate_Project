@@ -1,152 +1,116 @@
-# Interactive Maximum Likelihood Estimation for Bangkok Climate Indicators
+# Bangkok Climate Intelligence: Interactive MLE Dashboard
 
 An interactive Shiny dashboard for exploring daily climate indicators in Bangkok, Thailand, and investigating their distributional characteristics using Maximum Likelihood Estimation (MLE).
 
-**Course:** STS3409: Computational Statistics  
-**Assignment:** Group Assignment 1 (SCL)  
+**Course:** STS3409 – Computational Statistics  
+**Assignment:** Group Assignment 1  
 **Institution:** Universiti Putra Malaysia (UPM)
 
-## Live Dashboard
+## Live dashboard
 
-**Shiny application:** https://farahaniharto.shinyapps.io/bangkokclimateapp/
+[Open the Shiny application](https://farahaniharto.shinyapps.io/bangkokclimateapp/)
 
-## Project Overview
+## Project overview
 
-This project applies statistical computing and Maximum Likelihood Estimation to historical climate observations for Bangkok, Thailand. The dashboard brings together climate data exploration, distribution fitting, likelihood visualisation, and model diagnostics in one interactive application.
+The project analyses four daily climate variables: temperature (`Temp_C`), precipitation (`Rain_mm_day`), wind speed (`Wind_ms`), and specific humidity (`Humidity_g_kg`). The supplied dataset contains 20,088 daily records from 1 January 1960 to 30 December 2014.
 
-The analysis covers four climate variables:
+The seasonal categories are:
+- **Hot:** March–April
+- **Southwest Wet:** May–October
+- **Northeast Dry:** November–February
 
-- Daily temperature (`Temp_C`)
-- Daily precipitation (`Rain_mm_day`)
-- Wind speed (`Wind_ms`)
-- Specific humidity (`Humidity_g_kg`)
+For Gamma, Weibull, and Log-Normal rainfall fits, zero-rainfall days are excluded because these distributions have positive support. The 12,133 wet-day observations are used to model rainfall intensity, not the probability of rainfall occurrence.
 
-The dataset contains **20,088 daily records** covering **1 January 1960 to 30 December 2014**. The analysis also considers three seasonal groups:
+## Data source
 
-- Hot Season: March–April
-- Southwest Wet Season: May–October
-- Northeast Dry Season: November–February
+Climate data were obtained through **NASA Giovanni**, using the **Global Land Data Assimilation System (GLDAS) Version 2.0**. These are model-derived estimates, not direct ground-station measurements.
 
-For rainfall distribution fitting, zero-rainfall days are excluded when fitting positive-support distributions such as Gamma and Weibull. This leaves **12,133 wet-day observations**; these fitted distributions describe rainfall intensity on wet days, not the probability of rainfall occurrence.
+- Study area: Bangkok, Thailand
+- Temporal coverage: 1960–2014
+- Daily records: 20,088
 
-## Data Source
+References: [NASA Giovanni](https://giovanni.gsfc.nasa.gov/giovanni/) · [NASA GES DISC](https://disc.gsfc.nasa.gov/)
 
-The climate data were obtained from **NASA Giovanni**, using the **Global Land Data Assimilation System (GLDAS) Version 2.0**.
+## Dashboard features
 
-- **Study area:** Bangkok, Thailand
-- **Spatial bounding box:** 100.32°E–100.94°E, 13.49°N–13.96°N
-- **Temporal coverage:** 1960–2014
-- **Number of daily records:** 20,088
-- **Variables:** Temperature, precipitation, wind speed, and specific humidity
+The Shiny application contains six tabs:
+1. **Overview** – study summary and key climate indicators.
+2. **Climate Explorer** – interactive exploration of climate data.
+3. **Descriptive Analysis** – descriptive summaries and seasonal comparisons.
+4. **MLE Engine** – parameter estimation for Gamma, Weibull, Log-Normal, and Normal distributions.
+5. **Likelihood Surfaces** – two-dimensional likelihood contours and interactive three-dimensional likelihood surfaces.
+6. **Diagnostics** – fitted-distribution and model diagnostic visualisations.
 
-The original data and processed datasets are stored in the `data/` directory. Refer to the data dictionary and preparation scripts for variable descriptions and processing details.
+Available distributions depend on the support requirements of the selected variable.
 
-- [NASA Giovanni](https://giovanni.gsfc.nasa.gov/giovanni/)
-- [NASA GES DISC](https://disc.gsfc.nasa.gov/)
-
-## Dashboard Features
-
-1. **Overview** – Summary of the study and key climate indicators.
-2. **Climate Explorer** – Interactive exploration of climate time series and distributions.
-3. **Descriptive Analysis** – Descriptive summaries and seasonal comparisons.
-4. **MLE Engine** – Parameter estimation for supported probability distributions.
-5. **Likelihood Surfaces** – Two-dimensional likelihood contours and interactive three-dimensional likelihood surfaces around the MLE.
-6. **Diagnostics** – Model assessment using fitted distributions and diagnostic visualisations.
-
-Available distributions and outputs depend on the selected climate variable and the support requirements of each distribution.
-
-## Repository Structure
+## Repository structure
 
 ```text
 Bangkok_Climate_Project/
+├── R/
+│   ├── 01_data_preparation.R
+│   ├── 02_gev_analysis.R
+│   └── mle_engine_v2.R
+├── app/
+│   └── app.R
 ├── data/
 │   ├── bangkok_climate_daily.csv
 │   ├── climate_cleaned.csv
 │   ├── climate_cleaned.rds
+│   ├── annual_maxima.csv
+│   ├── annual_rain_maxima.csv
 │   ├── hot_season.csv
 │   ├── northeast_dry.csv
-│   ├── southwest_wet.csv
-│   ├── annual_maxima.csv
-│   └── annual_rain_maxima.csv
-├── R/
-│   ├── 01_data_preparation.R
-│   ├── 02_gev_analysis.R
-│   ├── 03_mle_analysis.R
-│   ├── mle_engine.R
-│   ├── mle_engine_original.R
-│   ├── mle_engine_v2.R
-│   └── data_dictionary.html
-├── app/
-│   ├── app.R
-│   ├── app_backup.R
-│   └── app_old.R
-├── deploy/
-│   └── BangkokClimateApp/
-│       ├── app.R
-│       ├── data/
-│       │   └── climate_cleaned.csv
-│       └── R/
-│           └── mle_engine_v2.R
-├── plots/
+│   └── southwest_wet.csv
 ├── outputs/
-├── report/
-│   └── scientific_report.Rmd
-├── README.md
+├── plots/
+├── archive/
 ├── data_dictionary.md
 ├── renv.lock
+├── .Rprofile
+├── .gitignore
 └── Bangkok_Climate_Project.Rproj
 ```
 
-## Run the Dashboard Locally
+The `archive/` directory retains earlier application and MLE versions, member working files, and the previous HTML data dictionary for reference. The active dashboard uses `app/app.R` and sources `R/mle_engine_v2.R`.
 
-### 1. Clone or download the repository
+## Run the dashboard locally
 
-```bash
-git clone https://github.com/farahaniharto/Bangkok_Climate_Project.git
-```
-
-Open `Bangkok_Climate_Project.Rproj` in RStudio so that the project root is used as the working directory.
-
-### 2. Restore the R package environment
-
-The project includes an `renv.lock` file to record package versions. In the RStudio Console, run:
+1. Clone the repository and open `Bangkok_Climate_Project.Rproj` in RStudio.
+2. Restore the recorded package environment:
 
 ```r
 install.packages("renv")
 renv::restore()
 ```
 
-### 3. Run the application
-
-From the project root, run:
+3. Run the app from the project root:
 
 ```r
 shiny::runApp("app")
 ```
 
-## Reproducibility Notes
+Keep the `data/`, `R/`, and `app/` directories in their repository locations. The application locates `data/climate_cleaned.csv` and `R/mle_engine_v2.R` relative to the project root or app directory.
 
-- Run the application from the project root using the `.Rproj` file.
-- Keep the `data/`, `R/`, and `app/` directories in their repository locations so relative file paths resolve correctly.
-- Use `renv::restore()` to recreate the package environment recorded in `renv.lock`.
-- The rainfall Gamma/Weibull positive-support fits use wet-day observations only (`Rain_mm_day > 0`).
-- Daily climate observations may exhibit seasonality and temporal dependence. Interpret distributional results in the context of the modelling assumptions and the relevant seasonal or annual analysis.
+## Reproducibility notes
 
-## Team Members and Contributions
+- The data dictionary is available in [`data_dictionary.md`](data_dictionary.md).
+- Data preparation and GEV analysis scripts are in `R/`.
+- The active dashboard MLE engine is `R/mle_engine_v2.R`.
+- Daily climate observations may exhibit seasonality and temporal dependence; interpret fitted distributions in the context of the modelling assumptions.
 
-Replace the placeholders below with the final member names and confirm that the descriptions match the team's actual contributions.
+## Team members and contributions
 
-| Member | Name | Main Contributions |
+| Member | Name | Main contributions |
 |---|---|---|
-| Member 1 | [Farahani binti Harto] | Project coordination; climate data acquisition and preprocessing; seasonal subsets and annual maxima; exploratory data analysis; dataset documentation; initial Shiny application architecture and Overview tab. |
-| Member 2 | [Cheah Hui Yin] | MLE engine development; likelihood and score calculations; parameter estimation and statistical inference. |
-| Member 3 | [Fam Yvonne] | Likelihood surface visualisations; contour and 3D surface implementation; distribution diagnostics. |
+| Member 1 | Farahani binti Harto | Project coordination; climate data acquisition and preprocessing; seasonal subsets and annual maxima; exploratory data analysis; dataset documentation; initial Shiny application architecture and Overview tab. |
+| Member 2 | Cheah Hui Yin | MLE engine development; likelihood and score calculations; parameter estimation and statistical inference. |
+| Member 3 | Fam Yvonne | Likelihood-surface visualisations; contour and 3D surface implementation; distribution diagnostics. |
 
-## Project Deliverables
+## Project links
 
-- **Live Shiny dashboard:** https://farahaniharto.shinyapps.io/bangkokclimateapp/
-- **GitHub repository:** https://github.com/farahaniharto/Bangkok_Climate_Project
-- **Scientific report:** see the `report/` directory.
+- [Live Shiny dashboard](https://farahaniharto.shinyapps.io/bangkokclimateapp/)
+- [GitHub repository](https://github.com/farahaniharto/Bangkok_Climate_Project)
 
 ## Acknowledgements
 
